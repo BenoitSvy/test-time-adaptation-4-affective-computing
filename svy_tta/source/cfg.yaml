@@ -1,0 +1,27 @@
+data:
+  source_dir: "/projets/Bsavary/sub_red_classes_img/source"
+  batch_size: 128
+  num_workers: 4
+  pin_memory: true
+
+model:
+  num_classes: 2
+  pretrained: true
+  normalization_type: "instancenorm"  # Options: "batchnorm" or "instancenorm"
+
+training:
+  seed: 42
+  epochs: 20
+  early_stopping_patience: 8    # Stop après 8 epochs sans amélioration
+  early_stopping_min_delta: 0.1 # Amélioration minimale requise (0.1%)
+  optimizer:
+    lr: 0.001
+    weight_decay: 0.0001
+  scheduler:
+    step_size: 15  # Réduire le LR toutes les 15 époques
+    gamma: 0.5     # Facteur de réduction (LR = LR * gamma)
+
+output:
+  save_dir: "source/outputs"
+  save_metrics: true
+  save_plots: true 

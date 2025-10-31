@@ -1,0 +1,30 @@
+data:
+  target_base: "/projets/Bsavary/sub_red_classes_img/target"
+  num_workers: 4
+  subject_indices: [1]
+  frame_sampling: "mixed"
+
+model:
+  source_model_dir: "source"
+  num_classes: 2
+  normalization_type: "batchnorm"
+
+output:
+  base_dir: "target/results/cotta_aggressive"
+  metrics_file: "metrics.json"
+  plots_dir: "plots"
+  save_projections: false
+
+adaptation:
+  reset_on: "subject"
+  batch_size: 16
+  epochs_per_batch: 3
+  lr: 0.01
+  momentum: 0.9
+  mt_alpha: 0.995
+  rst_m: 0.05
+  ap: 0.7
+  enable_final_adaptation: true
+
+grid_search:
+  enabled: false 

@@ -1,0 +1,25 @@
+data:
+  target_base: "/projets/Bsavary/sub_red_classes_img/target"
+  num_workers: 4
+  subject_indices: [1]
+  video_indices: [1]
+  frame_sampling: "consecutive"
+
+model:
+  source_model_dir: "source/outputs"
+  num_classes: 2
+  normalization_type: "batchnorm"
+
+output:
+  base_dir: "target/results/source_only"
+  metrics_file: "metrics.json"
+  plots_dir: "plots"
+  save_projections: false
+
+adaptation:
+  reset_on: "subject"
+  batch_size: 32
+  enable_final_adaptation: false
+
+grid_search:
+  enabled: false

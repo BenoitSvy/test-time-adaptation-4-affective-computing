@@ -1,0 +1,41 @@
+model:
+  num_classes: 2
+  normalization_type: "batchnorm"
+  source_model_dir: "source/outputs"
+
+data:
+  target_base: "/projets/Bsavary/sub_red_classes_img/target"
+  frame_sampling: "video_random"
+  video_indices: [1,5,24]
+  num_workers: 4
+  random_seed: 42
+
+adaptation:
+  method: "vitta"
+  lr: 0.1
+  momentum: 0.9
+  weight_decay: 0.0
+  batch_size: 16
+  batch_selection: "consecutive"
+  n_epoch_adapat: 30
+  lambda_consistency: 3.0
+  lambda_alignment: 0
+  lambda_entropy: 1.0
+  update_only_bn_affine: false
+  fix_BNS: false
+  chosen_blocks: [
+    "layer1", "layer2", "layer3", "layer4", 
+    "bn1", "bn2", "bn3", "bn4"
+  ]
+  reset_on: "video"
+  enable_final_adaptation: false
+
+output:
+  base_dir: "target/results/vitta"
+  metrics_file: "metrics.json"
+  plots_dir: "plots"
+  save_projections: false
+  save_loss_plots: true
+  save_loss_data: true
+  track_epoch_metrics: true
+  save_epoch_metrics: true
